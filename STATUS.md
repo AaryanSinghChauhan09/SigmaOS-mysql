@@ -12,7 +12,7 @@
 - **License:** GPL-3.0-or-later.
 - **Build:** Bash script; no compilation step.
 - **CI:** Shell syntax validation and the CLI test script run in CI.
-- **Branch:** `fix/mysql-status-and-cli-validation`; merge to `main` after review.
+- **Branch and tree:** `main`, clean after a fast-forward merge of the tested fix.
 - **Origin:** `https://github.com/AaryanSinghChauhan09/SigmaOS-mysql.git`.
 - **Checks passed:** `bash -n sigmaos-mysql`, `bash -n
   tests/test_sigmaos_mysql.sh`, and `bash tests/test_sigmaos_mysql.sh`.
