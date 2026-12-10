@@ -10,8 +10,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** MySQL/MariaDB service manager — systemd status/start/stop/logs with port checks.
 - **Implementation:** Shell tool(s): sigmaos-mysql
 - **Language:** shell · **Maturity:** Stable
-- **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** ci: add least-privilege permissions, concurrency, timeout (2026-12-07)
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** docs: refresh SigmaOS-mysql development plan (2026-12-10)
 - **Working tree:** clean
 
 ## Connection status
