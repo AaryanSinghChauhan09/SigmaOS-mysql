@@ -24,12 +24,15 @@ jobs:
 
       - name: Bash syntax check
         run: |
-          set -e
-          for f in $(find . -maxdepth 2 -name '*.sh' -o -name 'sigmaos-*' -type f | grep -v '.git/'); do
+          set -euo pipefail
+          while IFS= read -r -d '' f; do
             if head -1 "$f" | grep -q 'bash\|sh'; then
               bash -n "$f" || { echo "FAIL: $f"; exit 1; }
             fi
-          done
+          done < <(find . -maxdepth 2 -type f \( -name '*.sh' -o -name 'sigmaos-*' \) -not -path './.git/*' -print0)
 
       - name: tools-sigmaos.sh syntax check
-        run: bash -n tools-sigmaos.sh || true
+        run: bash -n tools-sigmaos.sh
+
+      - name: Service manager CLI checks
+        run: bash tests/test_sigmaos_mysql.sh

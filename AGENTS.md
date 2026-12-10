@@ -5,8 +5,9 @@ Machine-readable rules for AI agents working in this repository.
 ## Build & Test
 
 ```sh
-bash -n SigmaOS-mysql/sigmaos-mysql
-./SigmaOS-mysql/sigmaos-mysql --help
+bash -n sigmaos-mysql
+bash -n tests/test_sigmaos_mysql.sh
+bash tests/test_sigmaos_mysql.sh
 ```
 
 ## Rules
@@ -18,3 +19,5 @@ bash -n SigmaOS-mysql/sigmaos-mysql
 - Docs live in the GitHub Wiki; keep `docs/` minimal staging content.
 - Follow SOLID, DRY, KISS, YAGNI; fail-fast errors; secure defaults.
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
+- Read `.agents/skills/sigmaos-mysql-maintenance/SKILL.md` before changing
+  service detection, systemd operations, CLI parsing, or tests.

@@ -1,6 +1,9 @@
 # SigmaOS-mysql
 
-MySQL/MariaDB service manager — systemd status/start/stop/logs with port checks.
+SigmaOS-mysql is a Bash service manager for the configured MySQL-compatible
+database unit. It uses systemd for service controls and reports unit state,
+available server binaries/processes, the local listening port, and the
+configured path.
 
 - **Category:** Services
 - **Language:** Bash
@@ -9,11 +12,21 @@ MySQL/MariaDB service manager — systemd status/start/stop/logs with port check
 
 ```sh
 bash -n sigmaos-mysql
-./sigmaos-mysql --help
+bash -n tests/test_sigmaos_mysql.sh
+bash tests/test_sigmaos_mysql.sh
 ```
 
-Part of the SigmaOS multi-repository component ecosystem.
+Supported commands are `status`, `start`, `stop`, `restart`, `reload`,
+`enable`, `disable`, and `logs [-n COUNT]`. `COUNT` must be a non-negative
+integer. Service-control commands require `systemctl`; log viewing requires
+`journalctl`. Status checks report when the unit or server process is
+unavailable. The script does not install, configure, or modify database
+accounts.
+
+The tests use isolated command shims for systemd, log access, and process
+lookup; they do not start or stop a host database service.
 
 ## See Also
 
-- [[SigmaOS-ISO]] - The shipping Arch-based distribution image
+- [SigmaOS component registry](https://github.com/AaryanSinghChauhan09/SigmaOS/blob/main/COMPONENTS.toml)
+- [SigmaOS-mysql Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS-mysql/wiki)

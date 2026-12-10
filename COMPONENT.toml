@@ -22,7 +22,7 @@ depends_on = []
 
 [maturity]
 status = "Stable"
-test_evidence = "bash -n clean; --help verified"
+test_evidence = "bash -n sigmaos-mysql; bash -n tests/test_sigmaos_mysql.sh; bash tests/test_sigmaos_mysql.sh"
 next_milestone = "desktop integration"
 
 [capabilities]
