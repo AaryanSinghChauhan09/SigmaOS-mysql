@@ -40,8 +40,8 @@
 
 ## Development plan
 
-1. Merge the current status-detection and argument-validation fix after CI
-   passes.
+1. Confirm the CI run for the merged status-detection and argument-validation
+   fix; address any platform-specific failures.
 2. Keep `systemctl` and `journalctl` behavior covered by command shims.
 3. Add integration with desktop service settings only after the owning
    interface and permission model are defined.
