@@ -21,3 +21,7 @@ bash tests/test_sigmaos_mysql.sh
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
 - Read `.agents/skills/sigmaos-mysql-maintenance/SKILL.md` before changing
   service detection, systemd operations, CLI parsing, or tests.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-mysql-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
