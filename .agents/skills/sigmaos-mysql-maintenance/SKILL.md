@@ -1,44 +1,96 @@
 ---
 name: sigmaos-mysql-maintenance
-description: Maintain SigmaOS-mysql shell service detection, systemd controls, CLI validation, and isolated tests.
+description: Maintenance rules, current status, competitor gap analysis, and verification gates for SigmaOS-mysql.
 ---
 
-# SigmaOS-mysql Maintenance
+# SigmaOS-mysql — Component Maintenance Skill
 
-Use this skill when changing service status, command handling, log access,
-tests, or related documentation.
+Use this skill whenever modifying `SigmaOS-mysql` code, tests, manifests, or documentation.
 
-## Source of truth
+## 1. Component Identity
 
-- `COMPONENT.toml` defines the component contract and declared maturity.
-- `sigmaos-mysql` implements command parsing and all system interactions.
-- `tests/test_sigmaos_mysql.sh` uses command shims; it must not start or stop
-  host services.
-- `README.md`, `STATUS.md`, and `wiki/mysql_Wiki.md` describe the supported
-  commands and limits.
+| Field | Value |
+|-------|-------|
+| **Name** | `SigmaOS-mysql` |
+| **Kebab** | `mysql` |
+| **Description** | MySQL/MariaDB service manager — systemd status/start/stop/logs with port checks. |
+| **Version** | 1.0.0 |
+| **Kind** | cli_tool |
+| **Category** | Utilities |
+| **Language** | unknown |
+| **License** | GPL-3.0-or-later |
+| **Tier** | Not recorded |
+| **Provides** | "mysql_service" |
+| **Depends on** | None declared |
 
-## Change guidance
+## 2. Current Status
 
-- Keep the component limited to service control and read-only status/log
-  reporting. Do not install packages or edit database data/configuration.
-- Validate command arity and log counts before invoking `systemctl` or
-  `journalctl`. Quote all forwarded arguments.
-- Detect executable names independently; do not use a multi-name string as a
-  single command or process pattern.
-- Report unit load state separately from active state so inactive and missing
-  services are distinguishable.
-- Keep root privileges delegated to the system service manager; do not add
-  privilege escalation inside the script.
-- Update the manifest test evidence, changelog, status, README, Wiki, and CI
-  whenever behavior or verification commands change.
+- **Working State:** Not recorded
+- **Maturity:** Not recorded
+- **Test Evidence:** Not recorded
+- **Next Milestone:** Not recorded
+- **CI Workflows:** Not recorded
+- **Git State:** Not recorded
 
-## Required checks
+## 3. Rules & Guidelines
+
+### 3.1 Non-Negotiable Directives (all SigmaOS repos)
+
+- **SigmaOS Identity Only:** No upstream distro names, trademarks, or project references in shipped code, CLI output, comments, or UI strings. Internal skills and gap matrices may name competitors for benchmarking only.
+- **No Demo, No Stub:** Every scaffold, `todo!()`, `unimplemented!()`, or dummy output must be real, tested, production-ready code before the work is considered done.
+- **No Unsafe Code:** Rust crates enforce `#![forbid(unsafe_code)]` at the crate root. Exceptions only for kernel/driver/FFI crates with explicit, justified, reviewed `unsafe` blocks.
+- **GPL-3.0-or-later:** All SigmaOS components carry `GPL-3.0-or-later`. Never introduce an incompatible license or strip license headers.
+- **Zero Hardcoded Secrets:** No API keys, tokens, passwords, or private keys in source, configuration files, or logs. Use environment variables or `SigmaOS-secret-manager`.
+
+### 3.2 Component-Specific Rules
+
+### Component-Specific Rules
+<Add domain-specific rules for this component's area of operation.>
+
+
+### 3.3 Build & Test Commands
 
 ```sh
-bash -n sigmaos-mysql
-bash -n tests/test_sigmaos_mysql.sh
-bash tests/test_sigmaos_mysql.sh
+./tools-sigmaos.sh check
 ```
 
-The test harness must remain deterministic and operate only on temporary
-files and fake service commands.
+## 4. Competitor Gap Analysis
+
+Compare this component against open-source operating system equivalents. Never surface competitor names in shipped code or UI — use them only in internal skills, gap matrices, and wiki benchmarks.
+
+| Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
+|---------------|-------------------|----------------|-----|--------|
+| GNU coreutils | CLI utilities | Multiple repos exist | `--json` output, deterministic exit codes | Add `--json` to all CLI tools |
+
+## 5. Verification Gate (before any commit)
+
+```sh
+./tools-sigmaos.sh check
+```
+
+For `[contract]` (`provides` / `depends_on`) changes, also run:
+```sh
+make verify   # in sigmaos-work/SigmaOS/
+```
+
+## 6. Fleet Sync Requirements
+
+- Keep `COMPONENT.toml` truthful: `description` must not be a placeholder, `provides` and `depends_on` must be accurate.
+- Keep `AGENTS.md` current — must reference this skill and build/test commands.
+- Keep `tools-sigmaos.sh` functional (`info`, `test`, `build`, `check`, `status` commands).
+- Keep `wiki/` free of `$comp` placeholders; sync to GitHub Wiki (`SigmaOS.wiki.git`).
+- Keep `STATUS.md` dated and accurate.
+- Run `make verify` in `sigmaos-work/SigmaOS/` when `[contract]` fields change.
+
+## 7. How to Apply This Skill
+
+AI agents must load this skill before modifying `SigmaOS-mysql`:
+
+```
+Load: ~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md
+Load: ~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md
+Load: .agents/skills/sigmaos-mysql-maintenance/SKILL.md
+Load: skills/sigmaos-mysql-maintenance/SKILL.md   (alternate path)
+```
+
+For domain-specific rules (Debian packaging, kernel development, desktop GUI, network protocols, security/auth, storage/filesystem), also load the matching domain skill from `~/.agents/skills/`.
