@@ -3,7 +3,7 @@ name = "sigmaos-mysql"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-mysql"
+description = "MySQL/MariaDB service manager â systemd status/start/stop/logs with port checks."
 [[bin]]
 name = "sigmaos-mysql"
 path = "src/main.rs"
