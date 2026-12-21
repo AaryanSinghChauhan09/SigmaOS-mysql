@@ -15,6 +15,24 @@ desktop integration
 
 bash -n sigmaos-mysql; bash -n tests/test_sigmaos_mysql.sh; bash tests/test_sigmaos_mysql.sh
 
+## Quick start
+
+```sh
+cargo build --release
+cargo run --release --
+# or install: cargo install --path .
+```
+
+```sh
+./sigmaos-mysql --help
+```
+
+## What's next
+
+- Declared next milestone: desktop integration
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## Build & Test
 
 ```sh
