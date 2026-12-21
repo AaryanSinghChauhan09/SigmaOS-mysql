@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 1 source file(s), ~50 LOC + 2 shell script(s), ~156 LOC + shell tool(s): `sigmaos-mysql`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: sync generated status/readme from fleet state (2026-12-21)
+- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
 - **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
@@ -22,6 +22,15 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** mysql_service
 - **Depends on:** —
+
+## What's next
+
+- **Declared maturity:** `Stable`
+- **Next milestone:** desktop integration
+- **Test evidence:** bash -n sigmaos-mysql; bash -n tests/test_sigmaos_mysql.sh; bash tests/test_sigmaos_mysql.sh
+- Declared next milestone: desktop integration
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
 
