@@ -19,7 +19,7 @@
 
 ## Connections
 
-- **Provides:** `mysql_service`.
+- **Provides:** `mysql_service`
 - **Dependencies:** None declared in `COMPONENT.toml`.
 - **Interconnect helper:** `tools-sigmaos.sh`.
 - **Wiki staging:** `wiki/Home.md` and `wiki/mysql_Wiki.md`.
