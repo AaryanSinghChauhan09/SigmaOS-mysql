@@ -8,6 +8,7 @@ kind = "cli_tool"
 version = "0.1.0"
 format = "source"
 id = "sigmaos-mysql"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "MySQL/MariaDB service manager — systemd status/start/stop/logs with port checks."
 
