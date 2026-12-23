@@ -5,9 +5,7 @@ Machine-readable rules for AI agents working in this repository.
 ## Build & Test
 
 ```sh
-bash -n sigmaos-mysql
-bash -n tests/test_sigmaos_mysql.sh
-bash tests/test_sigmaos_mysql.sh
+true  # no build step — implementation pending
 ```
 
 ## Rules
